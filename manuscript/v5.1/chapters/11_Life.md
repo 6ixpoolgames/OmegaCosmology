@@ -48,11 +48,11 @@ Write the number in binary. The next arrival appends the label as its last digit
 
 This is very slow growth. The rate per unit time tends to zero. The total still beats every fixed offset.
 
-Fix the relay's response in advance. It can be lucky once, twice or for a very long time. The chance of passing ten encounters falls to one in 1,024. The uncertainty of the eventual sequence up to escape amounts to just two bits, even though the mean time of escape is infinite. A large mean lifetime can be a poor guide to the breadth earned during it.
+Fix the relay's response in advance. It can be lucky once, twice or for a very long time. The chance of passing ten encounters falls to one in 1,024. A first mismatch on encounter j has probability 1/2^j and carries j bits of surprise. Its delay grows in proportion to 2^j. The average surprise sums to just two bits while the mean time of escape is infinite. A large mean lifetime can be a poor guide to the breadth earned during it.
 
 ## 11.5 The survivor's rival
 
-What competition has the relay beaten? In the given geometry a fixed number of particles with bounded speed have only polynomially many distinguishable positions and internal states through a given time, when the alternative histories must leave mutually orthogonal records. A rival whose full law is carried on a countable list of completed histories uses an asymptotically negligible fraction of the available logarithmic growth. Put nearly all its probability on a finite shortlist. Only the arbitrarily small remainder can keep taking advantage of the growing room. Appendix C makes the estimate precise.
+What competition has the relay beaten? In the given geometry the number of distinguishable positions and internal states available to a fixed number of particles with bounded speed grows at most polynomially in time, when the alternative histories must leave mutually orthogonal records. A rival whose full law is carried on a countable list of completed histories uses an asymptotically negligible fraction of the available logarithmic growth. Put nearly all its probability on a finite shortlist. Only the arbitrarily small remainder can keep taking advantage of the growing room. Appendix C makes the estimate precise.
 
 That class includes rivals whose fresh branching eventually ceases on almost every run, however late. It leaves out an important rival. Route the pulse around the relay and carry the charge needed for the return on the pulse itself. The relay ceases to renew itself. The labels continue. The two records of labels tie at every horizon.
 

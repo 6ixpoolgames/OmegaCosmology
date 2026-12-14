@@ -56,13 +56,13 @@ The same argument works for any grouping of any finite ticket and any number of 
 
 Restore the switch. Take an inspector who sees it and some irrelevant detail that can vary differently on working and idle days. We can generate that detail by reading a separate uniform ticket according to one rule on working days and another on idle days. Give a third inspector the whole ticket. Its price is the same before and after appending the product, so it cancels from the difference. The intermediate inspector is trapped between equal answers again.
 
-Only the chance of a working day remains to be priced. Divide working days into Mondays and the rest. We can complete the Monday entries first and the other entries afterwards. The increases add by ordinary subtraction. Each depends only on the chance that its particular task is live. Divide certainty into a hundred equal cases and each must therefore cost a hundredth of the whole. Reassemble seventeen of them and we have seventeen hundredths. Appendix A gives the general argument.
+Only the chance of a working day remains to be priced. Add the day of the week to the page, keeping the draw fresh. Divide working days into Mondays and the rest. We can complete the Monday entries first and the other entries afterwards. The increases add by ordinary subtraction. Each depends only on the chance that its particular task is live. Divide certainty into a hundred equal cases and each must therefore cost a hundredth of the whole. Reassemble seventeen of them and we have seventeen hundredths. Appendix A gives the general argument.
 
 ## 8.4 Lushness
 
 The ticket establishes a rule sometimes introduced as the *grouping axiom*. The breadth of a first result and a subsequent result together equals the breadth of the first plus the breadth within each case weighted by the chance of that case. Here grouping is a conclusion. The observer requirement and the assumptions about finite records are the premises.
 
-In bits the unique answer under these conditions is Shannon entropy. In effective numbers it is what we shall call **lushness**. For probabilities p over the distinct histories the two expressions are [8, 9]
+In bits the unique answer under these conditions is Shannon entropy. In effective numbers it is what we shall call **lushness**. For probabilities p over the distinct histories the two expressions take the following form. [8, 9]
 
 > H = sum of p log₂(1/p) over positive p. L = 2^H.
 

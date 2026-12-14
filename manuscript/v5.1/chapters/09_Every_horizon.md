@@ -52,7 +52,7 @@ By shift ten only one machine in ten is still earning the extra bit. The chance 
 
 > 1 + 1/2 + 1/3 + ... + 1/T.
 
-From shift two through two we gain half a bit. From three through four we gain at least another half. From five through eight, at least another half. Doubling the horizon keeps buying at least half a bit. The total grows without bound while the gain per shift tends to zero.
+Shift two contributes half a bit. From three through four we gain at least another half. From five through eight, at least another half. Doubling the horizon keeps buying at least half a bit. The total grows without bound while the gain per shift tends to zero.
 
 Every individual lease almost surely earns a finite bonus. A proprietor with a large deficit can be almost certain to lose on a particular installation. The breadth calculation is made over the original law of histories. It makes no promise to the proprietor about which history will occur.
 
