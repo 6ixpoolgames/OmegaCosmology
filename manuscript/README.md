@@ -6,6 +6,7 @@
 |---|---|
 | [5.0 · first draft](v5.0-d1/README.md) | [Chapters](v5.0-d1/chapters/) · [Reader](v5.0-d1/Read.html) · [PDF](v5.0-d1/output/pdf/The_Value_of_What_Follows.pdf) |
 | [5.1 · second draft](v5.1/README.md) | [Outline](v5.1/Outline.md) · [Chapters](v5.1/chapters/) · [Reader](v5.1/Read.html) · [PDF](v5.1/output/pdf/The_Value_of_What_Follows.pdf) |
+| [5.2 · third draft](v5.2/README.md) | [Outline](v5.2/Outline.md) · [Chapters](v5.2/chapters/) · [Reader](v5.2/Read.html) · [PDF](v5.2/output/pdf/The_Value_of_What_Follows.pdf) |
 
 The version 5 editions keep separate working directories on the `manuscript/book-i` branch. The first draft is frozen. Source chapters govern the generated PDF and offline reader in each edition. See [changes since 5.0](v5.1/README.md#what-changed-since-50) for the editorial map.
 
