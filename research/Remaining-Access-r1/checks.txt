@@ -1,0 +1,53 @@
+Common record bound checked on 27225 pairs of four-label distributions.
+
+1. One gate, 12 slots, 8 spare bits, gate angular speed pi/24 per slot
+control   output    optimal q   H(bits)
+    0        8    0.0000000   0.0000000
+    1        8    0.0170371   0.2607613
+    2        8    0.0669873   0.8904773
+    3        8    0.1464466   1.7724489
+    4        8    0.2500000   2.8112781
+    5        7    0.3705905   3.5452577
+    6        6    0.5000000   4.0000000
+    7        5    0.6294095   4.0981720
+    8        4    0.7500000   3.8112781
+    9        3    0.8535534   3.1615362
+   10        2    0.8000000   2.3219281
+   11        1    0.6666667   1.5849625
+   12        0    0.5000000   1.0000000
+For 8 full output slots, the 3-bit break-even q is 0.269844774, angle 0.546225728 rad.
+
+2. Furnace. d = 0.4504113634 bits per open tick, R(infinity) = 22.5205681706 bits.
+6 ticks, g=0,   4096 histories, entropy 9.364314979
+6 ticks, g=0,  45536 histories, entropy 11.104539471
+6 ticks, g=0,  45536 histories, entropy 10.919718368
+6 ticks, g=1,   4096 histories, entropy 9.364321601
+6 ticks, g=1,  18272 histories, entropy 9.429312201
+6 ticks, g=1,  18272 histories, entropy 9.414730272
+N      initial     m   deterministic    recorded coin    coin q<=1/4    gain in bits
+16       shut     1      6.2202323       8.2088733      8.1979301
+16       shut     2      6.6905108       8.7389819      8.6926840
+16       shut    16      6.7134070       8.7559254      8.7060594
+16       open     1      0.4702785       0.7088804      0.6898426
+16       open     2      0.4924299       0.7340059      0.7117437
+16       open    16      0.4931748       0.7345142      0.7121105
+32       shut     1     10.7224222      12.9066135     12.9059174
+32       shut     2     12.3871982      14.7449240     14.7149621
+32       shut    32     12.5677929      14.9024155     14.8586953
+32       open     1      1.6647760       2.1775755      2.1609203
+32       open     2      1.8323899       2.3645899      2.3402786
+32       open    32      1.8453707       2.3753408      2.3496893
+Open, 16 ticks: all-policy bound 1.588117791, gate-only bound 0.493174776
+Deterministic one-token recovery of three bits, starting shut, first tick: 8
+Original one-shot furnace offsets reproduced.
+
+3. Returning pulse. Exact encounter times, one fair digit at each split.
+tick   smallest depth    largest depth   entropy   log2(tick+1)
+   16            2               3     2.750000     4.087463
+  128            5               6     5.375000     7.011227
+ 1024            8               9     8.339844    10.001408
+ 8192           11              12    11.333984    13.000176
+65536           14              15    14.333435    16.000022
+This checks the original discrete pulse. The autonomous bound in the note is analytic.
+
+All checks passed.

@@ -1,0 +1,16 @@
+# Prose replication
+
+**Pretraining amendment.** The first inventory exhausted the top quarter of articles while allocating the third family's specialty text. No prose outcomes had been collected. Expand the specialty to the top 27% using the same term list and all other split rules. Use [prepare27.py](prepare27.py) and the complete prose27 directory. The incomplete first split in data is excluded. This change preserves the full training budget without introducing duplicate articles.
+
+This pilot follows the decision rule and 0.01 bits per token gate in [revision 2](Protocol-r2.md). Freeze it before evaluating model outcomes. Use the same architecture, optimizer, seeds, fork order, 25% domain warmup mixture, equal scoring weights and eight-step probe as the code pilot. The corpus supports the full original block of 256 optimizer steps, or 2,097,152 tokens. Each trial uses 3.125% of that block. Three families use 264,241,152 training tokens. A family has its own model initialization, training articles, calibration panel and scoring articles. Both branches in each intervention use the same scoring articles.
+
+## Corpus
+
+Use only the training partitions of [WikiText-103 raw](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1), assembled from English Wikipedia by Merity and colleagues. The [dataset card](https://huggingface.co/datasets/Salesforce/wikitext) lists CC BY-SA 3.0 and GFDL. Keep token arrays and the tokenizer local. The [source record](prose-inventory.json) records the revision and file hashes.
+
+Split at article headings. Exclude duplicate titles. Filter repeated long paragraphs when their normalized 18-word beginning, middle or end matches a retained one. Require at least 2,500 characters per article. Hold out 900 randomly chosen articles to fit a shared byte-level BPE tokenizer with 8,192 entries. The original plan defined the specialty as the highest quarter of the remaining articles by fraction of words matching the list. The same term list in [the amended script](prepare27.py) includes science, natural history, engineering, transport and weather. Use the remaining articles as the broader source. This proxy separates vocabulary concentrations within Wikipedia. It cannot establish an advantage for curated technical literature generally.
+
+Select 16 pairs of calibration excerpts per source per family, pairing a random article with the nearest remaining candidate by normalized subword trigram overlap in a pool of 128. Use an independent 512 sequences per source per family for blind scoring, representing 524,288 scored tokens in total per evaluation. Windows stay within articles. Same-topic information and short recurring phrases can transfer across splits.
+
+The primary analysis is separate for each corpus. The two pilots differ in text, tokenizer, block length and calibration pairing. A difference between them cannot be attributed to any one of those factors. All results describe one-block interventions on histories with repeated specialization. Holding an entire model family out of schedule selection tests transfer within a corpus. There are too few families for a reliable population confidence interval.
+

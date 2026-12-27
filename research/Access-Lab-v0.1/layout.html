@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Access Lab · Model migration</title>
+<style>
+:root{color-scheme:light;--paper:#f4f5f1;--ink:#16352f;--sub:#506660;--line:#d5ded8;--blue:#325dba;--mint:#137b64;--alert:#af3c25}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:15px/1.48 system-ui,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:#123831;color:white}
+nav,main{max-width:1200px;margin:auto;padding:0 32px}
+nav,.brand,.tools,.between{display:flex;gap:12px;align-items:center;justify-content:space-between}
+nav{min-height:65px}.brand{justify-content:flex-start;font-weight:690;font-size:19px;letter-spacing:-.5px}
+.brand small{font:12px monospace;color:#b4d7ca;border-left:1px solid #70968d;padding-left:14px;letter-spacing:.2px}
+.tools{gap:8px;flex-wrap:wrap}.tools span{font-size:13px;color:#c7e7dd}
+main{padding-bottom:38px}
+h1{font-size:clamp(27px,3vw,40px);line-height:1.12;letter-spacing:-1.5px;margin:0 0 9px;font-weight:660}
+h2{font-size:18px;line-height:1.3;margin:0 0 8px;letter-spacing:-.4px}
+p{margin:6px 0 10px}.sub,small{font-size:13px;color:var(--sub)}
+.title{margin:28px 0 20px;align-items:flex-end}.title p{margin-bottom:0;color:var(--sub)}
+button,select,input{font:inherit;color:inherit}
+button,.upload{border:1px solid #c5d3cd;background:white;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.2;cursor:pointer;font-size:13px;padding:10px 14px;font-weight:630;border-radius:7px;white-space:nowrap}
+button:hover,.upload:hover{background:#e2efe9}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #558ae0;outline-offset:2px}
+nav button{background:transparent;color:white;border-color:#6d9389}nav button:hover{background:#25544b}
+.primary,.upload{background:#135d4c;border-color:#135d4c;color:white}
+.primary:hover,.upload:hover{background:#0b483b}
+.cards{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+article,.box{background:white;border-radius:12px;border:1px solid var(--line);padding:22px}
+article+article{margin-top:16px}
+.line{height:1px;background:var(--line);margin:19px 0}
+label,.caption{display:block;font-weight:620;font-size:13px;margin:14px 0 6px}
+select,input[type=number]{display:block;background:#fcfdfa;border:1px solid #b9c9c0;font-size:14px;padding:9px 10px;width:100%;border-radius:6px}
+.upload{width:100%;margin-top:10px}
+#source{overflow-wrap:anywhere}.caption{margin-top:0}
+.link{display:inline;padding:0;background:none;border:0;color:#116650;text-decoration:underline;text-underline-offset:3px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upper{font-size:11px;font-weight:720;letter-spacing:1.45px;text-transform:uppercase;color:var(--sub)}
+.confirm{display:flex;align-items:start;gap:9px;font-weight:480;line-height:1.5}.confirm input{accent-color:#116650;width:19px;height:19px;flex-shrink:0;margin:0}
+#run{width:100%;margin-top:12px}
+#summary{border-top:4px solid var(--tone);padding:21px 24px}
+.status{color:var(--tone);font-size:26px;line-height:1.2;font-weight:680;letter-spacing:-.7px;margin:9px 0}
+#readout{overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:14px;margin:20px 0 4px}
+.metrics>div{border-left:1px solid var(--line);padding-left:18px}
+.metrics>div:first-child{border:0;padding:0}
+.metrics b{display:block;font-size:clamp(20px,2vw,27px);line-height:1.3;letter-spacing:-.7px}
+#scale{margin:17px 4px 8px}
+.track{height:16px;background:#e7ece8;position:relative;border-radius:4px}
+.band{position:absolute;inset-block:0;background:var(--tone);opacity:.35;border-radius:3px}
+.dot,.cut{position:absolute;transform:translateX(-50%)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--tone);top:2px}
+.cut{height:28px;border-left:2px dashed #172c2b;top:-6px}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:8px;gap:10px}
+.banner{padding:10px 12px;font-size:13px;background:#edf3ef;border-radius:6px;margin:12px 0 0}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.more div{padding:12px;background:var(--paper);border-radius:6px}
+.more b{font-size:18px;display:block}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}
+th{font-size:12px;font-weight:620;color:var(--sub)}
+th,td{padding:8px 9px;border-bottom:1px solid #e1e7e3}td:first-child,th:first-child{text-align:left;padding-left:0}
+td:first-child{white-space:normal;overflow-wrap:anywhere;max-width:205px}
+td:last-child,th:last-child{padding-right:1px}tr:last-child td{border:0}
+.loss{color:var(--alert);font-weight:680}.gain{color:#107259}
+.legendv{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.minibar{display:flex;flex-direction:column;gap:3px;width:100%;min-width:76px}.minibar i{height:6px;display:block;border-radius:1px}
+details{margin-top:10px;font-size:13px}summary{font-weight:660;color:#116650;cursor:pointer;padding:5px 0}
+footer{font-size:12px;color:var(--sub);padding-top:19px}
+dialog{border:1px solid var(--line);border-radius:14px;max-width:min(660px,93vw);padding:26px;color:var(--ink);max-height:90vh}
+dialog::backdrop{background:#12383199}
+pre{padding:13px;background:#f0f4f2;overflow:auto;font-size:13px}
+#problem{background:#fff2e8;color:#89381d;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:900px){nav,main{padding-left:16px;padding-right:16px}.cards{grid-template-columns:245px minmax(0,1fr);gap:12px}article,.box,#summary{padding:16px}.metrics>div{padding-left:9px}.metrics{gap:7px}.metrics b{font-size:18px}.title{align-items:start;gap:16px;flex-wrap:wrap}}
+@media(max-width:730px){.cards{display:flex;flex-direction:column}.box,#readout{width:100%}nav .tools span,.brand small{display:none}.metrics{grid-template-columns:1fr 1.4fr 1fr}.metrics b{font-size:17px}.metrics small{font-size:11px}.title{margin-top:20px}.fields{max-width:360px}.status{font-size:23px}}
+@media print{body{background:white}nav,.box,.tools,details,dialog{display:none}.cards{display:block}article{break-inside:avoid}.tablewrap{overflow:visible}#scale{display:none}main{padding:0}.title{margin:10px 0}}
+</style></head>
+<body><header><nav><div class="brand"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><g fill="none" stroke="#8be5c0" stroke-width="3"><path d="M5 18h7c9 0 6-12 15-12h3M12 18c9 0 6 12 15 12h3M12 18h18"/></g><g fill="#e8fdf3"><circle cx="5" cy="18" r="3"/><circle cx="30" cy="6" r="3"/><circle cx="30" cy="18" r="3"/><circle cx="30" cy="30" r="3"/></g></svg>Access Lab <small>v0.1.0</small></div>
+<div class="tools"><span>Offline · No uploads</span><button id="how">Method &amp; CSV format</button></div></nav></header>
+<main><div class="between title"><div><h1>Model migration audit</h1><p>How much verified coverage could you lose by switching models?</p></div><div class="tools"><button id="print">Print</button><button id="json">Export JSON ↓</button></div></div>
+<div class="cards">
+<aside class="box">
+<div class="upper">01 &nbsp; Input</div>
+<label for="samples">Example dataset</label>
+<select id="samples"><option value="specialist">Specialists · synthetic</option><option value="stable">Equal rates · synthetic</option><option value="sparse">Small sample · synthetic</option><option value="pilot">Local models · exploratory</option></select>
+<input type="file" id="file" accept=".csv,text/csv" hidden>
+<button class="upload" id="choose">Open paired CSV ↑</button>
+<p class="sub" id="source"></p>
+<button id="template" class="link">Save example CSV</button>
+<div class="line"></div>
+<div class="upper">02 &nbsp; Decision</div>
+<label for="scope">Which loss matters?</label>
+<select id="scope"><option value="policy">Group-based retry policy</option><option value="fixed">One global retry budget</option><option value="group">Worst individual group</option></select>
+<p class="sub" id="scopeText"></p>
+<div class="fields"><div><label for="k">Max attempts</label><input type="number" min="1" max="16" step="1" id="k" value="4"></div><div><label for="limit">Limit (pp)</label><input type="number" min="0.001" max="99.999" step="any" id="limit" value="2"></div></div>
+<p class="sub">1 percentage point (pp) is one fewer success per 100 tasks.</p>
+<div id="confirmBox" hidden><label class="confirm"><input type="checkbox" id="confirm"><span>This is a fresh, independent evaluation. I fixed the scope, groups, sample sizes, retry budget and limit in advance. All required groups are present and the grading and sampling assumptions hold.</span></label></div>
+<button class="primary" id="run">Run audit</button>
+<p class="sub">Exploration is the default. A release decision needs fresh data and a prespecified test.</p>
+</aside>
+<div id="readout" aria-live="polite">
+<article id="problem" hidden role="alert"></article>
+<section id="output" hidden></section>
+</div></div>
+<footer>Access Lab 0.1.0 &nbsp; · &nbsp; One task per row &nbsp; · &nbsp; Verified success within a call budget &nbsp; · &nbsp; Cost and latency are outside this audit.</footer>
+</main>
+<dialog id="method"><div class="between"><h2>What this audit covers</h2><button id="close">Close</button></div>
+<p>Compare the same tasks before and after a model replacement. A task passes if at least one answer is verified correct within the allowed attempts. The optional group must be known before making a call.</p>
+<pre>task_id,group,old_hits,old_trials,new_hits,new_trials
+case-01,search,2,4,3,4
+case-02,math,0,4,1,4</pre>
+<p>Use UTF-8, one row per independent task, unique IDs and integer counts. Only group may be omitted. Log all attempts, including failures. Every model needs at least as many trials per task as the maximum attempt budget. Do not stop collecting at the first success. No prompts or model text are needed.</p>
+<h3>Before using a decision</h3>
+<p>Use independent retries for each model on a task, fixed sampling settings and a reliable common grader. Select fresh, independent tasks. Freeze all settings before seeing results. Repeated benchmark tuning, outcome-dependent groups and missing tasks invalidate a release claim.</p>
+<p>For each attempt count, the score averages over every subset of that size. A positive drop means the candidate is worse. The policy test measures the largest average loss among workflows that choose a retry count per group, including zero if that group bypasses the model. The global test has one count. The group test protects each represented group separately.</p>
+<p>The 95% interval uses two one-sided tests at 2.5% each. An upper endpoint below the limit clears this coverage test. A lower endpoint above it flags harm. Otherwise withhold judgment. Estimates for individual table cells are descriptive. Do not use a favorable scope chosen after viewing the data as a release gate.</p>
+<p>All calculations stay on this device. JSON reports include group names. For failures that alter the next prompt, mixed-model fallback, unverifiable answers, time limits or cost comparisons, this test alone is insufficient.</p></dialog>
+<script>/*ENGINE*/</script></body></html>

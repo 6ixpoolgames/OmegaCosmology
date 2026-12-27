@@ -1,0 +1,45 @@
+check.py
+I. Seven recorded gates. Each of the 4 cases has 128 possible records.
+depth    active mean    gate bits added   net per operation    D-C bits per round
+   0            0.0        0.000000000        -0.188721876        -0.018872188
+   1            1.0        0.081704166        -0.107017710        -0.010701771
+   2            2.0        0.163408332        -0.025313544        -0.002531354
+   3            3.0        0.245112498         0.056390622         0.005639062
+
+II. Expected number of launched generators, with identical independent descendants per launch.
+survival    either    first-site    together    Bellman     maximising fixed rules
+     1/2    1.142857    1.000000    0.800000    1.142857 1
+     4/5    1.250000    1.250000    1.250000    1.250000 4
+    9/10    1.290323    1.363636    1.538462    1.538462 1
+
+III. Direct full-prefix check passed. Each plan has 14336 complete histories at tick 5.
+T      later minus early bits     gap/sqrt(T)      expected missed burst    expected new draws
+     16            0.356082379     0.089020595              0.55068970            2.43750000
+     64            0.688691015     0.086086377              1.20223498            4.85147285
+    256            0.906347670     0.056646729              2.44711573            7.24967328
+   1024            0.872518693     0.027266209              4.91467766            9.53798215
+   4096            0.355978842     0.005562169              9.83947450           11.72573618
+  16384           -1.102651077    -0.008614462             19.68399580           13.84126520
+  65536           -4.427543305    -0.017295091             39.37051340           15.90983459
+ 262144          -11.472925333    -0.022408057             78.74228750           17.94951877
+1048576          -25.951738661    -0.025343495            157.48520532           19.97206019
+4194304          -55.292875977    -0.026998475            314.97072581           21.98468050
+Predicted limiting gap/sqrt(T): -0.02902435836937412
+Forcing the switch by tick 101 (including the remaining mass at 101):
+    256   +0.636215234 bits
+   4096   +2.264662506 bits
+  65536   +3.019550009 bits
+1048576   +3.774437511 bits
+All checks passed.
+
+spatial.py
+All 24 eight-dimensional scattering tables passed orthogonality and entropy checks.
+Matched logical rounds, last split by tick, prefixes per plan, Build minus Early bits
+1 64 8 0.0
+2 631 48 -0.094360938
+3 5167 320 0.0
+4 41455 2048 0.070770703
+5 331759 14336 0.141541407
+6 2654191 98304 0.106156055
+Mixed-length horizons, site decoding and travel equations passed.
+

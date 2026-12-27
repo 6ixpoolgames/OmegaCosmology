@@ -1,0 +1,118 @@
+Access Lab 0.1.0 | Policy scope | Matched synthetic validation
+
+No model calls. All entries below are simulated counts.
+Decision tolerance 2 percentage points. Each row uses 256 panels of N independent tasks.
+All methods see identical paired tasks, four attempts per model, and the same
+pre-query groups. Each policy chooses one budget k=0..4 per group. The score
+is old minus new verified coverage, averaged over k-subsets of the four attempts.
+The zero action has no loss. Truth is the largest population mean over policies.
+
+The two task classes are equally likely. With visible classes the model hit
+probabilities are p and 1-p on the first class and swapped on the second.
+All attempts are independent given class. For p>=0.5, k=1 and 2 tie for
+the largest loss on the first class. Choosing k=0 on the other gives p-0.5.
+Hiding the class forces one k for everyone, making the 60/40 loss zero.
+Equal rates uses independent 50/50 draws. Same outcomes is a deterministic
+control where both models always solve the first class and never the second.
+
+All methods spend 0.025 per direction at each stated endpoint.
+Bet uses the product clearance test and order-invariant harm test with
+a threshold of 40 per direction. The latter averages over policies that use
+one common budget and policies that choose a budget separately by group.
+Hoeff uses the empirical maximum plus or minus sqrt(2 ln(5^G / 0.025) / N),
+simultaneous over the 5^G policies with G=1 hidden or G=2 visible groups.
+EB is a fixed-sample empirical Bernstein comparison over those same policies.
+For each policy, take its sample mean plus or minus the following margin,
+using its pooled unbiased sample variance V and c = ln(2 * 5^G / 0.025).
+  sqrt(2 V c / N) + 14 c / (3 (N-1))
+Maximize each endpoint separately. The all-zero action is included in the
+policy count and has known loss zero. The score range is [-1,1].
+EB+ keeps the simultaneous lower bound and uses c = ln(2 / 0.025) for
+upper bounds. The maximum covers the fixed true maximizer whenever its
+own bound covers it. This gives EB+ the same multiplicity advantage on clearance.
+Reference for EB, Theorem 4 and Corollary 5, https://arxiv.org/pdf/0907.3740#page=2
+
+Clear and Harm mean evidence below or above tolerance. Open means neither.
+Both means the interval bounds crossed. Open and Both withhold a decision.
+Low counts upper bounds that exclude the true loss by being too low.
+High counts lower bounds that exclude the true loss by being too high.
+Cover counts panels in which neither side excluded truth. This diagnostic
+checks the confidence procedure separately from the decision at 2 points.
+
+Population          Truth       N  Method   Clear  Harm  Open  Both   Low  High  Cover
+Same outcomes        0.0%     512  Bet       256     0     0     0     0     0    256
+Same outcomes        0.0%     512  Hoeff       0     0   256     0     0     0    256
+Same outcomes        0.0%     512  EB          0     0   256     0     0     0    256
+Same outcomes        0.0%     512  EB+         0     0   256     0     0     0    256
+Same outcomes        0.0%    8192  Bet       256     0     0     0     0     0    256
+Same outcomes        0.0%    8192  Hoeff       0     0   256     0     0     0    256
+Same outcomes        0.0%    8192  EB        256     0     0     0     0     0    256
+Same outcomes        0.0%    8192  EB+       256     0     0     0     0     0    256
+
+Equal rates          0.0%     512  Bet         0     0   256     0     0     0    256
+Equal rates          0.0%     512  Hoeff       0     0   256     0     0     0    256
+Equal rates          0.0%     512  EB          0     0   256     0     0     0    256
+Equal rates          0.0%     512  EB+         0     0   256     0     0     0    256
+Equal rates          0.0%    8192  Bet       217     0    39     0     0     0    256
+Equal rates          0.0%    8192  Hoeff       0     0   256     0     0     0    256
+Equal rates          0.0%    8192  EB         73     0   183     0     0     0    256
+Equal rates          0.0%    8192  EB+       204     0    52     0     0     0    256
+Equal rates          0.0%   65536  Bet       256     0     0     0     0     0    256
+Equal rates          0.0%   65536  Hoeff     256     0     0     0     0     0    256
+Equal rates          0.0%   65536  EB        256     0     0     0     0     0    256
+Equal rates          0.0%   65536  EB+       256     0     0     0     0     0    256
+
+Hidden 60/40         0.0%     512  Bet         0     0   256     0     0     0    256
+Hidden 60/40         0.0%     512  Hoeff       0     0   256     0     0     0    256
+Hidden 60/40         0.0%     512  EB          0     0   256     0     0     0    256
+Hidden 60/40         0.0%     512  EB+         0     0   256     0     0     0    256
+Hidden 60/40         0.0%    8192  Bet       196     0    60     0     0     0    256
+Hidden 60/40         0.0%    8192  Hoeff       0     0   256     0     0     0    256
+Hidden 60/40         0.0%    8192  EB        114     0   142     0     0     0    256
+Hidden 60/40         0.0%    8192  EB+       181     0    75     0     0     0    256
+
+Visible 60/40       10.0%     512  Bet         0   256     0     0     0     0    256
+Visible 60/40       10.0%     512  Hoeff       0     0   256     0     0     0    256
+Visible 60/40       10.0%     512  EB          0     0   256     0     0     0    256
+Visible 60/40       10.0%     512  EB+         0     0   256     0     0     0    256
+Visible 60/40       10.0%    8192  Bet         0   256     0     0     0     0    256
+Visible 60/40       10.0%    8192  Hoeff       0   256     0     0     0     0    256
+Visible 60/40       10.0%    8192  EB          0   256     0     0     0     0    256
+Visible 60/40       10.0%    8192  EB+         0   256     0     0     0     0    256
+
+Visible 51.9/48.1    1.9%     512  Bet         0     0   256     0     0     0    256
+Visible 51.9/48.1    1.9%     512  Hoeff       0     0   256     0     0     0    256
+Visible 51.9/48.1    1.9%     512  EB          0     0   256     0     0     0    256
+Visible 51.9/48.1    1.9%     512  EB+         0     0   256     0     0     0    256
+Visible 51.9/48.1    1.9%    8192  Bet         0     0   256     0     0     0    256
+Visible 51.9/48.1    1.9%    8192  Hoeff       0     0   256     0     0     0    256
+Visible 51.9/48.1    1.9%    8192  EB          0     0   256     0     0     0    256
+Visible 51.9/48.1    1.9%    8192  EB+         0     0   256     0     0     0    256
+
+Visible 52/48        2.0%     512  Bet         0     0   256     0     0     0    256
+Visible 52/48        2.0%     512  Hoeff       0     0   256     0     0     0    256
+Visible 52/48        2.0%     512  EB          0     0   256     0     0     0    256
+Visible 52/48        2.0%     512  EB+         0     0   256     0     0     0    256
+Visible 52/48        2.0%    8192  Bet         0     0   256     0     0     0    256
+Visible 52/48        2.0%    8192  Hoeff       0     0   256     0     0     0    256
+Visible 52/48        2.0%    8192  EB          0     0   256     0     0     0    256
+Visible 52/48        2.0%    8192  EB+         0     0   256     0     0     0    256
+
+Visible 52.1/47.9    2.1%     512  Bet         0     0   256     0     0     0    256
+Visible 52.1/47.9    2.1%     512  Hoeff       0     0   256     0     0     0    256
+Visible 52.1/47.9    2.1%     512  EB          0     0   256     0     0     0    256
+Visible 52.1/47.9    2.1%     512  EB+         0     0   256     0     0     0    256
+Visible 52.1/47.9    2.1%    8192  Bet         0     0   256     0     0     0    256
+Visible 52.1/47.9    2.1%    8192  Hoeff       0     0   256     0     0     0    256
+Visible 52.1/47.9    2.1%    8192  EB          0     0   256     0     0     0    256
+Visible 52.1/47.9    2.1%    8192  EB+         0     0   256     0     0     0    256
+
+The same simulated task stream supplies nested endpoints. Each endpoint is
+reported separately. Do not select a favorable stopping time for Hoeff or EB or
+combine the rows into independent replications. The larger equal-rates run
+shows whether the conservative baseline can eventually resolve a zero loss.
+At 8,192 tasks the Hoeffding margin is 4.11 points for two groups and
+3.60 for one. Both exceed the tolerance even when the estimated loss is zero.
+Simulation seed 70981231. The largest Monte Carlo standard error for a single
+estimated proportion is 3.13 percentage points. Zero observed errors do not
+establish zero risk. These populations do not measure performance on real tasks.

@@ -1,0 +1,902 @@
+{
+  "completed": true,
+  "units": "Mean bits per token per decision, lower loss wins. Every family has eight decisions.",
+  "definitions": {
+    "mix": "Equal domain and general weights. Each component also reports its own separate decision.",
+    "fullByProbe": "Rows are final winners. Columns are probe winners. Exact ties are counted separately.",
+    "regret": "Final loss of chosen action minus min(R,G). F and parent never compete.",
+    "threshold": "Choose R through cutoff inclusive, then G. Zero means always G. Tied fits use the smallest cutoff.",
+    "heldOut": "Fit on the other two families. Per-epoch fits allow arbitrary switches. Probe and per-epoch ties choose G.",
+    "thresholdInSample": "A single fit on all 24 decisions. Within-subset optima are separate diagnostics."
+  },
+  "overall": {
+    "n": 24,
+    "mix": {
+      "meanLoss": {
+        "parent": 5.588711065346918,
+        "R": 5.755361411953345,
+        "G": 5.063294426984309,
+        "F": 5.286407879902981,
+        "probeR": 5.6179460901767015,
+        "probeG": 5.454497475642711
+      },
+      "meanDeltaGMinusR": -0.6920669849690361,
+      "oracleLoss": 5.063294426984309,
+      "full": {
+        "R": 0,
+        "G": 24,
+        "tie": 0
+      },
+      "probe": {
+        "R": 3,
+        "G": 21,
+        "tie": 0
+      },
+      "fullByProbe": {
+        "R": {
+          "R": 0,
+          "G": 0,
+          "tie": 0
+        },
+        "G": {
+          "R": 3,
+          "G": 21,
+          "tie": 0
+        },
+        "tie": {
+          "R": 0,
+          "G": 0,
+          "tie": 0
+        }
+      },
+      "bestConstant": "G",
+      "oracleHeadroomVsBestConstant": 0,
+      "meanRegret": {
+        "R": 0.6920669849690361,
+        "G": 0,
+        "probe": 0.03450660968276983
+      },
+      "probeGainVsBestConstant": -0.03450660968276983
+    },
+    "domain": {
+      "meanLoss": {
+        "parent": 5.272757163096685,
+        "R": 5.331392499152571,
+        "G": 5.35157919760483,
+        "F": 4.86685721281295,
+        "probeR": 5.101908880906801,
+        "probeG": 5.182814248837531
+      },
+      "meanDeltaGMinusR": 0.020186698452259105,
+      "oracleLoss": 5.17691679931401,
+      "full": {
+        "R": 15,
+        "G": 9,
+        "tie": 0
+      },
+      "probe": {
+        "R": 22,
+        "G": 2,
+        "tie": 0
+      },
+      "fullByProbe": {
+        "R": {
+          "R": 15,
+          "G": 0,
+          "tie": 0
+        },
+        "G": {
+          "R": 7,
+          "G": 2,
+          "tie": 0
+        },
+        "tie": {
+          "R": 0,
+          "G": 0,
+          "tie": 0
+        }
+      },
+      "bestConstant": "R",
+      "oracleHeadroomVsBestConstant": 0.15447569983856133,
+      "meanRegret": {
+        "R": 0.15447569983856133,
+        "G": 0.17466239829082042,
+        "probe": 0.07016556845822682
+      },
+      "probeGainVsBestConstant": 0.08431013138033451
+    },
+    "general": {
+      "meanLoss": {
+        "parent": 5.904664967597152,
+        "R": 6.179330324754119,
+        "G": 4.775009656363788,
+        "F": 5.7059585469930125,
+        "probeR": 6.133983299446602,
+        "probeG": 5.726180702447891
+      },
+      "meanDeltaGMinusR": -1.404320668390331,
+      "oracleLoss": 4.775009656363788,
+      "full": {
+        "R": 0,
+        "G": 24,
+        "tie": 0
+      },
+      "probe": {
+        "R": 0,
+        "G": 24,
+        "tie": 0
+      },
+      "fullByProbe": {
+        "R": {
+          "R": 0,
+          "G": 0,
+          "tie": 0
+        },
+        "G": {
+          "R": 0,
+          "G": 24,
+          "tie": 0
+        },
+        "tie": {
+          "R": 0,
+          "G": 0,
+          "tie": 0
+        }
+      },
+      "bestConstant": "G",
+      "oracleHeadroomVsBestConstant": 0,
+      "meanRegret": {
+        "R": 1.404320668390331,
+        "G": 0,
+        "probe": 0
+      },
+      "probeGainVsBestConstant": 0
+    },
+    "bestThresholdWithinSubset": {
+      "cutoff": 0,
+      "meanRegret": 0
+    },
+    "mixMeanRegret": {
+      "probe": 0.03450660968276983,
+      "thresholdInSample": 0,
+      "thresholdHeldOut": 0,
+      "perEpochHeldOut": 0
+    }
+  },
+  "byFamily": [
+    {
+      "family": 0,
+      "heldOutFit": {
+        "cutoff": 0,
+        "byEpoch": {
+          "1": "G",
+          "2": "G",
+          "4": "G",
+          "8": "G"
+        }
+      },
+      "n": 8,
+      "mix": {
+        "meanLoss": {
+          "parent": 5.146683502272936,
+          "R": 5.292541270377114,
+          "G": 4.638056127529126,
+          "F": 4.9023636666242965,
+          "probeR": 5.5673443749547005,
+          "probeG": 5.407417477574199
+        },
+        "meanDeltaGMinusR": -0.6544851428479888,
+        "oracleLoss": 4.638056127529126,
+        "full": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "probe": {
+          "R": 1,
+          "G": 7,
+          "tie": 0
+        },
+        "fullByProbe": {
+          "R": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          },
+          "G": {
+            "R": 1,
+            "G": 7,
+            "tie": 0
+          },
+          "tie": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          }
+        },
+        "bestConstant": "G",
+        "oracleHeadroomVsBestConstant": 0,
+        "meanRegret": {
+          "R": 0.6544851428479888,
+          "G": 0,
+          "probe": 0.02464986068662256
+        },
+        "probeGainVsBestConstant": -0.02464986068662256
+      },
+      "domain": {
+        "meanLoss": {
+          "parent": 4.593628158152569,
+          "R": 4.589026953908615,
+          "G": 4.814646879094653,
+          "F": 4.234657499589957,
+          "probeR": 5.001911403611302,
+          "probeG": 5.1054368475452065
+        },
+        "meanDeltaGMinusR": 0.22561992518603802,
+        "oracleLoss": 4.530062102130614,
+        "full": {
+          "R": 6,
+          "G": 2,
+          "tie": 0
+        },
+        "probe": {
+          "R": 8,
+          "G": 0,
+          "tie": 0
+        },
+        "fullByProbe": {
+          "R": {
+            "R": 6,
+            "G": 0,
+            "tie": 0
+          },
+          "G": {
+            "R": 2,
+            "G": 0,
+            "tie": 0
+          },
+          "tie": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          }
+        },
+        "bestConstant": "R",
+        "oracleHeadroomVsBestConstant": 0.05896485177800059,
+        "meanRegret": {
+          "R": 0.05896485177800059,
+          "G": 0.2845847769640386,
+          "probe": 0.05896485177800059
+        },
+        "probeGainVsBestConstant": 0
+      },
+      "general": {
+        "meanLoss": {
+          "parent": 5.699738846393302,
+          "R": 5.996055586845614,
+          "G": 4.4614653759635985,
+          "F": 5.570069833658636,
+          "probeR": 6.132777346298099,
+          "probeG": 5.709398107603192
+        },
+        "meanDeltaGMinusR": -1.5345902108820155,
+        "oracleLoss": 4.4614653759635985,
+        "full": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "probe": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "fullByProbe": {
+          "R": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          },
+          "G": {
+            "R": 0,
+            "G": 8,
+            "tie": 0
+          },
+          "tie": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          }
+        },
+        "bestConstant": "G",
+        "oracleHeadroomVsBestConstant": 0,
+        "meanRegret": {
+          "R": 1.5345902108820155,
+          "G": 0,
+          "probe": 0
+        },
+        "probeGainVsBestConstant": 0
+      },
+      "bestThresholdWithinSubset": {
+        "cutoff": 0,
+        "meanRegret": 0
+      },
+      "mixMeanRegret": {
+        "probe": 0.02464986068662256,
+        "thresholdInSample": 0,
+        "thresholdHeldOut": 0,
+        "perEpochHeldOut": 0
+      }
+    },
+    {
+      "family": 1,
+      "heldOutFit": {
+        "cutoff": 0,
+        "byEpoch": {
+          "1": "G",
+          "2": "G",
+          "4": "G",
+          "8": "G"
+        }
+      },
+      "n": 8,
+      "mix": {
+        "meanLoss": {
+          "parent": 5.482242398895323,
+          "R": 5.625980986747891,
+          "G": 5.044593239494134,
+          "F": 5.175744368287269,
+          "probeR": 5.568293065298349,
+          "probeG": 5.400091260205954
+        },
+        "meanDeltaGMinusR": -0.581387747253757,
+        "oracleLoss": 5.044593239494134,
+        "full": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "probe": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "fullByProbe": {
+          "R": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          },
+          "G": {
+            "R": 0,
+            "G": 8,
+            "tie": 0
+          },
+          "tie": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          }
+        },
+        "bestConstant": "G",
+        "oracleHeadroomVsBestConstant": 0,
+        "meanRegret": {
+          "R": 0.581387747253757,
+          "G": 0,
+          "probe": 0
+        },
+        "probeGainVsBestConstant": 0
+      },
+      "domain": {
+        "meanLoss": {
+          "parent": 4.761450489284471,
+          "R": 4.7914224388077855,
+          "G": 4.927519155782647,
+          "F": 4.418609314481728,
+          "probeR": 5.034895934164524,
+          "probeG": 5.13897558208555
+        },
+        "meanDeltaGMinusR": 0.13609671697486192,
+        "oracleLoss": 4.721015885355882,
+        "full": {
+          "R": 6,
+          "G": 2,
+          "tie": 0
+        },
+        "probe": {
+          "R": 8,
+          "G": 0,
+          "tie": 0
+        },
+        "fullByProbe": {
+          "R": {
+            "R": 6,
+            "G": 0,
+            "tie": 0
+          },
+          "G": {
+            "R": 2,
+            "G": 0,
+            "tie": 0
+          },
+          "tie": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          }
+        },
+        "bestConstant": "R",
+        "oracleHeadroomVsBestConstant": 0.07040655345190316,
+        "meanRegret": {
+          "R": 0.07040655345190316,
+          "G": 0.20650327042676508,
+          "probe": 0.07040655345190316
+        },
+        "probeGainVsBestConstant": 0
+      },
+      "general": {
+        "meanLoss": {
+          "parent": 6.203034308506176,
+          "R": 6.460539534687996,
+          "G": 5.16166732320562,
+          "F": 5.93287942209281,
+          "probeR": 6.101690196432173,
+          "probeG": 5.661206938326359
+        },
+        "meanDeltaGMinusR": -1.2988722114823759,
+        "oracleLoss": 5.16166732320562,
+        "full": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "probe": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "fullByProbe": {
+          "R": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          },
+          "G": {
+            "R": 0,
+            "G": 8,
+            "tie": 0
+          },
+          "tie": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          }
+        },
+        "bestConstant": "G",
+        "oracleHeadroomVsBestConstant": 0,
+        "meanRegret": {
+          "R": 1.2988722114823759,
+          "G": 0,
+          "probe": 0
+        },
+        "probeGainVsBestConstant": 0
+      },
+      "bestThresholdWithinSubset": {
+        "cutoff": 0,
+        "meanRegret": 0
+      },
+      "mixMeanRegret": {
+        "probe": 0,
+        "thresholdInSample": 0,
+        "thresholdHeldOut": 0,
+        "perEpochHeldOut": 0
+      }
+    },
+    {
+      "family": 2,
+      "heldOutFit": {
+        "cutoff": 0,
+        "byEpoch": {
+          "1": "G",
+          "2": "G",
+          "4": "G",
+          "8": "G"
+        }
+      },
+      "n": 8,
+      "mix": {
+        "meanLoss": {
+          "parent": 6.137207294872496,
+          "R": 6.34756197873503,
+          "G": 5.507233913929667,
+          "F": 5.781115604797378,
+          "probeR": 5.7182008302770555,
+          "probeG": 5.555983689147979
+        },
+        "meanDeltaGMinusR": -0.8403280648053624,
+        "oracleLoss": 5.507233913929667,
+        "full": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "probe": {
+          "R": 2,
+          "G": 6,
+          "tie": 0
+        },
+        "fullByProbe": {
+          "R": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          },
+          "G": {
+            "R": 2,
+            "G": 6,
+            "tie": 0
+          },
+          "tie": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          }
+        },
+        "bestConstant": "G",
+        "oracleHeadroomVsBestConstant": 0,
+        "meanRegret": {
+          "R": 0.8403280648053624,
+          "G": 0,
+          "probe": 0.07886996836168692
+        },
+        "probeGainVsBestConstant": -0.07886996836168692
+      },
+      "domain": {
+        "meanLoss": {
+          "parent": 6.463192841853015,
+          "R": 6.613728104741313,
+          "G": 6.31257155793719,
+          "F": 5.947304824367166,
+          "probeR": 5.268919304944575,
+          "probeG": 5.3040303168818355
+        },
+        "meanDeltaGMinusR": -0.3011565468041226,
+        "oracleLoss": 6.279672410455532,
+        "full": {
+          "R": 3,
+          "G": 5,
+          "tie": 0
+        },
+        "probe": {
+          "R": 6,
+          "G": 2,
+          "tie": 0
+        },
+        "fullByProbe": {
+          "R": {
+            "R": 3,
+            "G": 0,
+            "tie": 0
+          },
+          "G": {
+            "R": 3,
+            "G": 2,
+            "tie": 0
+          },
+          "tie": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          }
+        },
+        "bestConstant": "G",
+        "oracleHeadroomVsBestConstant": 0.032899147481657565,
+        "meanRegret": {
+          "R": 0.3340556942857802,
+          "G": 0.032899147481657565,
+          "probe": 0.0811253001447767
+        },
+        "probeGainVsBestConstant": -0.04822615266311914
+      },
+      "general": {
+        "meanLoss": {
+          "parent": 5.811221747891977,
+          "R": 6.081395852728747,
+          "G": 4.701896269922145,
+          "F": 5.614926385227591,
+          "probeR": 6.167482355609536,
+          "probeG": 5.807937061414123
+        },
+        "meanDeltaGMinusR": -1.3794995828066021,
+        "oracleLoss": 4.701896269922145,
+        "full": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "probe": {
+          "R": 0,
+          "G": 8,
+          "tie": 0
+        },
+        "fullByProbe": {
+          "R": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          },
+          "G": {
+            "R": 0,
+            "G": 8,
+            "tie": 0
+          },
+          "tie": {
+            "R": 0,
+            "G": 0,
+            "tie": 0
+          }
+        },
+        "bestConstant": "G",
+        "oracleHeadroomVsBestConstant": 0,
+        "meanRegret": {
+          "R": 1.3794995828066021,
+          "G": 0,
+          "probe": 0
+        },
+        "probeGainVsBestConstant": 0
+      },
+      "bestThresholdWithinSubset": {
+        "cutoff": 0,
+        "meanRegret": 0
+      },
+      "mixMeanRegret": {
+        "probe": 0.07886996836168692,
+        "thresholdInSample": 0,
+        "thresholdHeldOut": 0,
+        "perEpochHeldOut": 0
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "family": 0,
+      "stream": "A",
+      "epoch": 1,
+      "full": "G",
+      "probe": "R",
+      "delta": -0.19719888549298048,
+      "probeDelta": 0.0325021892786026,
+      "probeRegret": 0.19719888549298048
+    },
+    {
+      "family": 0,
+      "stream": "A",
+      "epoch": 2,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.3475799188017845,
+      "probeDelta": -0.06039160490036011,
+      "probeRegret": 0
+    },
+    {
+      "family": 0,
+      "stream": "A",
+      "epoch": 4,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.6556535502895713,
+      "probeDelta": -0.13030065968632698,
+      "probeRegret": 0
+    },
+    {
+      "family": 0,
+      "stream": "A",
+      "epoch": 8,
+      "full": "G",
+      "probe": "G",
+      "delta": -1.437896026764065,
+      "probeDelta": -0.426386509090662,
+      "probeRegret": 0
+    },
+    {
+      "family": 0,
+      "stream": "B",
+      "epoch": 1,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.1121013667434454,
+      "probeDelta": -0.014231715351343155,
+      "probeRegret": 0
+    },
+    {
+      "family": 0,
+      "stream": "B",
+      "epoch": 2,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.31009454326704144,
+      "probeDelta": -0.054897163063287735,
+      "probeRegret": 0
+    },
+    {
+      "family": 0,
+      "stream": "B",
+      "epoch": 4,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.6591425058431923,
+      "probeDelta": -0.15585996583104134,
+      "probeRegret": 0
+    },
+    {
+      "family": 0,
+      "stream": "B",
+      "epoch": 8,
+      "full": "G",
+      "probe": "G",
+      "delta": -1.5162143455818295,
+      "probeDelta": -0.46984975039958954,
+      "probeRegret": 0
+    },
+    {
+      "family": 1,
+      "stream": "A",
+      "epoch": 1,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.12715771468356252,
+      "probeDelta": -0.026454869657754898,
+      "probeRegret": 0
+    },
+    {
+      "family": 1,
+      "stream": "A",
+      "epoch": 2,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.3586856587789953,
+      "probeDelta": -0.05093131959438324,
+      "probeRegret": 0
+    },
+    {
+      "family": 1,
+      "stream": "A",
+      "epoch": 4,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.6204467504285276,
+      "probeDelta": -0.1923564188182354,
+      "probeRegret": 0
+    },
+    {
+      "family": 1,
+      "stream": "A",
+      "epoch": 8,
+      "full": "G",
+      "probe": "G",
+      "delta": -1.2167401532642543,
+      "probeDelta": -0.42229951173067093,
+      "probeRegret": 0
+    },
+    {
+      "family": 1,
+      "stream": "B",
+      "epoch": 1,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.11419382458552718,
+      "probeDelta": -0.021049130707979202,
+      "probeRegret": 0
+    },
+    {
+      "family": 1,
+      "stream": "B",
+      "epoch": 2,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.3592351824045181,
+      "probeDelta": -0.05966664478182793,
+      "probeRegret": 0
+    },
+    {
+      "family": 1,
+      "stream": "B",
+      "epoch": 4,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.6124342754483223,
+      "probeDelta": -0.1769295558333397,
+      "probeRegret": 0
+    },
+    {
+      "family": 1,
+      "stream": "B",
+      "epoch": 8,
+      "full": "G",
+      "probe": "G",
+      "delta": -1.2422084184363484,
+      "probeDelta": -0.39592698961496353,
+      "probeRegret": 0
+    },
+    {
+      "family": 2,
+      "stream": "A",
+      "epoch": 1,
+      "full": "G",
+      "probe": "R",
+      "delta": -0.36240911576896906,
+      "probeDelta": 0.022095482796430588,
+      "probeRegret": 0.36240911576896906
+    },
+    {
+      "family": 2,
+      "stream": "A",
+      "epoch": 2,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.5673041981644928,
+      "probeDelta": -0.05686002969741821,
+      "probeRegret": 0
+    },
+    {
+      "family": 2,
+      "stream": "A",
+      "epoch": 4,
+      "full": "G",
+      "probe": "G",
+      "delta": -1.0091540827415884,
+      "probeDelta": -0.19875074923038483,
+      "probeRegret": 0
+    },
+    {
+      "family": 2,
+      "stream": "A",
+      "epoch": 8,
+      "full": "G",
+      "probe": "G",
+      "delta": -1.8035290581174195,
+      "probeDelta": -0.48671166226267815,
+      "probeRegret": 0
+    },
+    {
+      "family": 2,
+      "stream": "B",
+      "epoch": 1,
+      "full": "G",
+      "probe": "R",
+      "delta": -0.26855063112452626,
+      "probeDelta": 0.015819985419511795,
+      "probeRegret": 0.26855063112452626
+    },
+    {
+      "family": 2,
+      "stream": "B",
+      "epoch": 2,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.38735822681337595,
+      "probeDelta": -0.027668222784996033,
+      "probeRegret": 0
+    },
+    {
+      "family": 2,
+      "stream": "B",
+      "epoch": 4,
+      "full": "G",
+      "probe": "G",
+      "delta": -0.7040621102787554,
+      "probeDelta": -0.1577419377863407,
+      "probeRegret": 0
+    },
+    {
+      "family": 2,
+      "stream": "B",
+      "epoch": 8,
+      "full": "G",
+      "probe": "G",
+      "delta": -1.6202570954337716,
+      "probeDelta": -0.4079199954867363,
+      "probeRegret": 0
+    }
+  ]
+}

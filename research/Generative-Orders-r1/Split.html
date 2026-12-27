@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much does a second route buy? · Omega study 20</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ed;color:#183735;font:17px/1.5 system-ui,sans-serif}
+main{width:min(1010px,100% - 36px);margin:35px auto}
+header{border-top:3px solid;padding-top:12px}
+small{font:700 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.4px}
+h1,h2{font:normal clamp(31px,5vw,51px)/1.08 Georgia,serif;letter-spacing:-.8px;margin:17px 0}
+h2{font-size:26px}p{max-width:82ch;margin:12px 0}
+section{display:grid;grid-template-columns:minmax(291px,2fr) minmax(0,3.2fr);border:1px solid #bfccc1;margin:24px 0;background:white}
+.controls,.panel{padding:clamp(17px,2.8vw,30px)}
+.controls{display:flex;flex-direction:column;justify-content:center}
+.panel{background:#e6eeea}
+label,button,output,select{font:600 15px/1.4 system-ui,sans-serif;color:inherit}
+label{display:flex;justify-content:space-between;gap:8px}
+input,select{accent-color:#00685e;width:100%;margin:8px 0 22px}
+select,button{border:1px solid #91a89c;border-radius:5px;padding:8px;background:white}
+button{cursor:pointer;font-size:14px;background:#163f39;color:white}
+button:hover{background:#29594f}
+b,output{font-variant-numeric:tabular-nums}svg{width:100%;display:block;margin:10px 0}
+big{display:block;font:normal 49px Georgia,serif}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metrics div+div{border-left:1px solid #afc4b7;padding-left:18px}
+.panel p,details{font-size:15px}.foot{border-top:1px solid #98aaa0;margin-top:20px}summary{cursor:pointer;font-weight:600}
+@media(max-width:740px){section{grid-template-columns:1fr}.controls,.panel{padding:17px}main{margin:18px auto}big{font-size:39px}.metrics small{font-size:10px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>Omega Cosmology &nbsp; / &nbsp; Study 20</small>
+<h1>How much does a second route buy?</h1>
+<p>Builders reproduce until a clock stops them or they run out of places. Each builder then tries once to start a machine. A connection powers one free socket. When a route fills, further arrivals there accomplish nothing.</p>
+<p>Compare sending all connections to one route with dividing them fairly across two. Both routes are already built. The gain <i>b</i> is the mean number of extra machines started by the split.</p>
+</header>
+<section>
+<div class="controls">
+<label for="rho">Expiry rate / growth rate <output id="speed"></output></label>
+<input id="rho" type="range" min=".5" max="4" step=".05" value="1">
+<label for="capacity">Sockets per route</label>
+<select id="capacity"><option>1</option><option>2</option><option>3</option></select>
+<label for="fuel">Maximum builders</label>
+<select id="fuel"><option value="50">50</option><option value="2000">2,000</option><option selected value="200000">200,000</option></select>
+<label for="level">Connection chance <output id="chance"></output></label>
+<input id="level" type="range" min="0" max="22" step="1" value="11">
+<button id="reset">Restore equal rates</button>
+</div>
+<div class="panel" aria-live="polite">
+<div class="metrics">
+<div><small>Measured order</small><big id="order"></big></div>
+<div><small>Gain falls by</small><big id="factor"></big></div>
+</div>
+<p>Each step to the right halves the connection chance. The curve shows how fast the gain from splitting falls at each step.</p>
+<svg viewBox="0 0 515 235" id="graph" role="img" aria-label="Measured order as connections become rarer"></svg>
+<p id="values"></p>
+<p id="limits"></p>
+</div>
+</section>
+<div class="foot">
+<h2>What changes the answer?</h2>
+<p>Keep the two rates equal. Switch from 200,000 builders to 50. With a small reserve and rare connections, almost every gain comes from avoiding one pair of arrivals at the same socket. Halve the connection chance and the chance of a pair falls by a factor of four. That gives order two.</p>
+<p>With a large reserve, rare runs with many builders can matter more than a typical pair. The order can approach one. Set two sockets per route and see how the first possible overload changes.</p>
+<details><summary>Calculation and limits</summary>
+<p>The reported order is log₂[b(s) / b(s/2)]. It measures the response to this change of scale. A Hill law for general routing probabilities requires the same scaling for unequal splits as well.</p>
+<p>At j builders, a new birth beats expiry with probability j / (j + ρ). The computation sums each builder’s chance of arriving after all sockets are taken. The first route receives each attempt with probability s before the split and s/2 after it. The second route has the same response after the split. Common productive attempts cancel. No simulation or fitted weights enter this calculation.</p>
+<p>Both policies use the same finite stock. The order here concerns operating machinery. It does not determine how to rank all complete histories.</p></details>
+</div>
+</main>
+<script>
+const e=id=>document.getElementById(id);
+const put=(id,s)=>e(id).textContent=s;
+const show=x=>x<0.0001?x.toExponential(3):String(+x.toPrecision(4));
+// Probability that an arriving builder finds all K sockets taken.
+// Full is accumulated directly to retain tiny positive collision probabilities.
+function lost(rho,K,L,x){
+  let p0=1,p1=0,p2=0,full=0,survival=1,result=0;
+  for(let j=1;j<=L;j++){
+    result+=survival*full;
+    full+=x*(K===1?p0:K===2?p1:p2);
+    p2+=(p1-p2)*x;
+    p1+=(p0-p1)*x;
+    p0*=1-x;
+    survival*=j/(j+rho);
+  }
+  return result;
+}
+function curve(rho,k,L){
+  const h=Array.from({length:25},(_,i)=>lost(rho,k,L,2**(-i)));
+  const gain=h.slice(0,-1).map((v,i)=>(v-h[i+1])*2**(-i));
+  const q=gain.slice(0,-1).map((v,i)=>Math.log2(v/gain[i+1]));
+  return {gain,q};
+}
+let cache={};
+function render(){
+  const rho=+e('rho').value,k=+e('capacity').value,L=+e('fuel').value,i=+e('level').value;
+  const key=[rho,k,L].join('/');
+  if(cache.key!==key)cache={key,...curve(rho,k,L)};
+  const {q,gain}=cache,s=2**(-i);
+  put('speed',rho.toFixed(2));put('chance',show(100*s)+'%');
+  put('order',q[i].toFixed(3));put('factor',(2**q[i]).toFixed(2)+'×');
+  put('values','Mean extra machines from splitting fall from '+show(gain[i])+' to '+show(gain[i+1])+' when connection becomes half as likely.');
+  put('limits','With a sufficiently large reserve and rare connections the predicted order approaches '+Math.min(k+1,rho)+'. At a fixed cap, making connections rare enough eventually gives '+(k+1)+'.');
+  const x=j=>34+j*460/22, y=v=>195-42*v;
+  let svg='<g fill="#345955" font-family="system-ui,sans-serif" font-size="14">';
+  for(let j=0;j<=4;j++)svg+='<path d="M34 '+y(j)+'h460" stroke="#bacfc2"/><text x="10" y="'+(y(j)+5)+'">'+j+'</text>';
+  svg+='<text x="34" y="221">100%</text><text x="264" y="221" text-anchor="middle">0.0488%</text><text x="494" y="221" text-anchor="end">0.000024%</text></g>';
+  svg+='<path d="M'+x(i)+' 15V195" stroke="#a85126" stroke-dasharray="4,3"/><polyline fill="none" stroke="#00665c" stroke-width="3.5" points="'+q.map((v,j)=>x(j)+','+y(v)).join(' ')+'"/><circle cx="'+x(i)+'" cy="'+y(q[i])+'" r="6" fill="#a85126" stroke="white" stroke-width="2"/>';
+  e('graph').innerHTML=svg;
+}
+for(const id of ['rho','capacity','fuel','level'])e(id).oninput=render;
+e('reset').onclick=()=>{for(const [i,v] of Object.entries({rho:1,capacity:1,fuel:200000,level:11}))e(i).value=v;render()};
+render();
+</script>
+</body>
+</html>

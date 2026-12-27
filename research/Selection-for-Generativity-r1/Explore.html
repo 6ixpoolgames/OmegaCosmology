@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When making makers spreads · Omega 54</title>
+<style>
+:root{--ink:#102c37;--mint:#007262;--orange:#a04b21;--line:#ccd7d2;--grey:#47616a;--paper:#faf9f4}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header div{max-width:1050px;margin:auto;padding:0 26px} header{background:var(--ink);color:white;padding:20px 0 24px}
+header p, h1, h2, p{margin:0} header p{color:#e0efea;max-width:780px} h1{font:normal clamp(29px,4.2vw,45px)/1.16 Georgia,serif;margin:.24em 0}
+small,.label,h2{font:650 12px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+header small{color:#95dfcc} main{padding-top:22px;padding-bottom:38px}
+.settings{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:26px} label{display:block;font-weight:600;font-size:15px}output{float:right;color:var(--mint);margin-left:6px}
+input{display:block;width:100%;accent-color:var(--mint);margin:10px 0 5px}select,button{font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line);background:white;border-radius:4px;padding:6px 9px;cursor:pointer}select{width:100%;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}button:hover,button:focus-visible{border-color:var(--mint);background:#e3f0ed}
+#verdict{padding:13px 16px;background:#e9f0ec;border-left:3px solid var(--mint);font-size:16px;margin:12px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{border:1px solid var(--line);border-radius:5px;background:white;padding:13px 14px 5px;min-width:0}
+.panel h2{letter-spacing:.04em} .val{font:normal 26px/1.2 Georgia,serif;margin:5px 0}
+.panel p,footer,p.details,summary{font-size:14px;color:var(--grey)} .panel p{min-height:2em}nav button{line-height:1.2}
+figure{margin:0}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font:12px system-ui,sans-serif;fill:var(--grey)} .chapter{font:normal 25px Georgia,serif;margin:20px 0 8px}
+.details{margin:5px 0} summary{cursor:pointer} details{margin-top:10px}details{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left} tr.chosen{background:#e2efe9}
+footer{margin-top:16px;border-top:1px solid var(--line);padding-top:12px} a{color:var(--mint)}
+@media(max-width:720px){.settings,.grid{grid-template-columns:1fr;gap:12px}main,header div{padding-left:15px;padding-right:15px}.val{font-size:23px}.panel p{min-height:auto} button{font-size:12px} .panel{padding:12px 10px} svg{max-height:235px}main{padding-top:15px}}
+</style>
+</head>
+<body>
+<header><div><small>Omega Cosmology &nbsp; / &nbsp; Research note 54</small>
+<h1>When making makers spreads</h1>
+<p>Each workshop can pass on the ability to build. One more generation can change both the range of histories and the chance that the rule is copied. The two can disagree.</p></div></header>
+<main>
+<section class="settings" aria-label="Apparatus">
+<label>Rounds per season <output id="timeOut" for="time"></output><input type="range" min="3" max="48" id="time" value="16"></label>
+<label>Reserve survives <output id="chargeOut" for="charge"></output><input type="range" min="0" max="100" step="0.0625" id="charge" value="100"></label>
+<label>Source of each pulse pair<select id="source"><option value="direct">Direct pulse records</option><option value="ticket">Keep the entire random ticket</option></select></label>
+</section>
+<nav aria-label="Set the reserve or inspect a comparison">
+<button type="button" id="base">Reset</button>
+<button type="button" id="two">Two waits</button>
+<button type="button" id="three">Three waits</button>
+<button type="button" id="half">Half charged</button>
+<button type="button" id="late">Depth 9 to 10</button>
+<button type="button" id="raw">Keep tickets</button>
+</nav>
+<label>Compare adjacent depths <output id="depthOut" for="depth"></output><input type="range" id="depth" min="2" max="16" value="2"></label>
+<p id="verdict" role="status"></p>
+<div class="grid">
+<section class="panel"><h2 style="color:var(--mint)">History of one line</h2><div class="val" id="hValue"></div><p id="hSub"></p>
+<figure id="hPlot"></figure></section>
+<section class="panel"><h2 style="color:var(--orange)">Chance the switch starts</h2><div class="val" id="sValue"></div><p id="sSub"></p>
+<figure id="sPlot"></figure></section>
+</div>
+<p class="details">Horizontal axes show the permitted depth. The two dots mark the compared rules. Click a chart to select another depth. The table gives the change from the preceding depth.</p>
+<details><summary>Numbers for all depths</summary>
+<table><thead><tr><th>Depth</th><th>Bits</th><th>Change</th><th>Start</th><th>Change (pp)</th></tr></thead><tbody id="rows"></tbody></table></details>
+<h2 class="chapter">Why the sign changes</h2>
+<p id="reason"></p>
+<p class="details">When two rules meet, a sole success supplies both copies. Otherwise each supplies one. The expected change in the number of copies of the deeper rule is the difference between the two activation probabilities. The view compares a single encounter before copying errors.</p>
+<footer>These are exact model formulae evaluated numerically. Each line has one more station than rounds. All link commands are fair. History totals include production and commands. Common selection records cancel. Two and three waits use a reserve survival probability of ¾ per wait. <a href="Selection_for_generativity.md">Research note</a> · <a href="Proofs.md">Proofs</a></footer>
+</main>
+<script>
+'use strict';
+const byId = id=>document.getElementById(id);
+const time=byId('time'),charge=byId('charge'),depth=byId('depth'),source=byId('source');
+const h=x=>-x*Math.log2(x)-(1-x)*Math.log2(1-x);
+function series(T,z,tickets){
+  const p=1/16, v=1/64, M=T+1, g=1-h(p), c=1+h(p)-2*h(v);
+  let B=T*T+T*M*(1+h(p))+g*T, Q=T*M*p+(0.5-p)*T;
+  const H=[], S=[], dH=[], dS=[];
+  for(let d=1;d<=T;d++){
+    let f=2**(-d), db=0, dq=0;
+    for(let t=d;t<=T;t++){
+      db+=f*(g*(T-t)-c);
+      dq+=f*((.5-p)*(T-t)-(.5+p-2*v));
+      f*=t/(2*(t+1-d));
+    }
+    B+=db; Q+=dq;
+    H.push(tickets?T*T+7*T*M:B); S.push(.5+(z-.5)*Q/(M*T));
+    dH.push(tickets?0:db);dS.push((z-.5)*dq/(M*T));
+  }
+  return {H,S,dH,dS};
+}
+function plot(id,data,index,col,pct){
+  const low=Math.min(...data),high=Math.max(...data),spread=high-low;
+  const pad=spread ? spread*.10 : (pct ? .05 : 1);
+  const lo=low-pad,hi=high+pad, X=i=>75+(i/(data.length-1))*345, Y=v=>12+158*(hi-v)/(hi-lo);
+  const fmt=v=>pct?(v*100).toFixed(spread<.01?3:1)+'%':v.toFixed(spread<3?2:0);
+  let svg='<svg viewBox="0 0 440 221" role="img" aria-label="'+(pct?'Activation probability':'History entropy')+' by depth">';
+  for(let j=0;j<=4;j++){
+    const v=lo+(hi-lo)*j/4,y=Y(v);
+    svg+='<path stroke="#dfebe7" d="M75 '+y+' H420"/><text x="68" y="'+(y+4)+'" text-anchor="end">'+fmt(v)+'</text>';
+  }
+  for(let j=0;j<data.length;j++) if(j===0||j===data.length-1||((j+1)%Math.ceil(data.length/6)===0&& j>data.length/13 && data.length-j-1>data.length/13))
+    svg+='<text x="'+X(j)+'" y="189" text-anchor="middle">'+(j+1)+'</text>';
+  svg+='<text x="247" y="211" text-anchor="middle">Depth limit</text>';
+  svg+='<polyline fill="none" stroke="'+col+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="'+data.map((y,i)=>X(i)+','+Y(y)).join(' ')+'"/>';
+  for(let j of [index-1,index]){
+    const x=X(j),y=Y(data[j]);
+    svg+='<path stroke="'+col+'" opacity=".6" stroke-dasharray="3 4" d="M'+x+' '+y+'V170"/><circle cx="'+x+'" cy="'+y+'" r="4.1" stroke="'+col+'" fill="'+(j===index?col:'white')+'" stroke-width="2"/>';
+  }
+  byId(id).innerHTML=svg+'</svg>';
+  byId(id).querySelector('svg').onclick=e=>{
+    const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.getScreenCTM().inverse());
+    depth.value=Math.max(2,Math.min(data.length,1+Math.round((pt.x-75)/345*(data.length-1))));
+    show();
+  };
+}
+
+function signed(x){
+  const m=Math.abs(x);
+  return !x?'0':(x>0?'+':'−')+(m<1e-5?m.toExponential(3):m.toFixed(6));
+}
+function peak(data){
+  return data.every(x=>x===data[0])?'All depths equal.':'Peak at depth '+(1+data.indexOf(Math.max(...data)))+'.';
+}
+function show(){
+  const T=+time.value,z=+charge.value/100,tickets=source.value==='ticket';
+  depth.max=T;
+  const d=Math.min(T,+depth.value),i=d-1;
+  depth.value=d;
+  const {H,S,dH,dS}=series(T,z,tickets),db=dH[i],ds=dS[i];
+  byId('timeOut').textContent=T;
+  byId('chargeOut').textContent=+charge.value+'%';
+  byId('depthOut').textContent=(d-1)+' → '+d;
+  byId('hValue').textContent=H[i].toFixed(5)+' bits';
+  byId('sValue').textContent=(100*S[i]).toFixed(5)+'%';
+  byId('hSub').textContent=signed(db)+' bits. '+peak(H);
+  byId('sSub').textContent=signed(ds*100)+' percentage points. '+peak(S);
+  byId('verdict').textContent=(ds>0?'Selection favours depth '+d+'.':ds<0?'Selection favours depth '+(d-1)+'.':'Both rules have the same expected number of copies.')+' '+(db>0?'The deeper rule produces more history bits.':db<0?'The deeper rule produces fewer history bits.':'All depths produce the same number of history bits.');
+  if(ds<0&&db>0) byId('verdict').textContent='Selection favours depth '+(d-1)+'. Depth '+d+' produces more history bits.';
+  byId('reason').textContent='The switch needs two units. When the pulses split, the chosen port gets one. It starts with probability '+(+charge.value)+'%, the chance that its reserve survives. When the pulses stay together, the port gets both or neither with equal probability. It starts half the time. '+(tickets?'Each pair leaves a fair direction and a complete six-bit ticket. The two routes follow from these seven bits. Changing the routes can change who reproduces while the total number of bits stays fixed.':'Each ordered pair is drawn directly. Workshops send their pulses to different ports more often than ordinary stations do. Converting a station briefly makes a split less likely at both sites. The balance depends on the rounds left to use the new workshop.');
+  byId('rows').innerHTML=H.map((value,j)=>'<tr'+([i-1,i].includes(j)?' class="chosen"':'')+'><td>'+(j+1)+'</td><td>'+value.toFixed(5)+'</td><td>'+(j?signed(dH[j]):'—')+'</td><td>'+(S[j]*100).toFixed(5)+'%</td><td>'+(j?signed(100*dS[j]):'—')+'</td></tr>').join('');
+  plot('hPlot',H,i,'#007262',false);
+  plot('sPlot',S,i,'#a04b21',true);
+}
+[time,depth,charge].forEach(e=>e.oninput=show);
+source.onchange=show;
+function setState(z,d,raw){
+  time.value=16;depth.max=16;depth.value=d;charge.value=z;
+  source.value=raw?'ticket':'direct';show();
+}
+byId('base').onclick=()=>setState(100,2,false);
+byId('two').onclick=()=>{charge.value=56.25;show()};
+byId('three').onclick=()=>{charge.value=42.1875;show()};
+byId('half').onclick=()=>{charge.value=50;show()};
+byId('late').onclick=()=>setState(100,10,false);
+byId('raw').onclick=()=>{source.value='ticket';show()};
+show();
+</script>
+</body>
+</html>

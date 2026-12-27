@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which call should the workshop serve? · Omega</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193339;background:#f7f5ee;font:17px/1.48 system-ui,sans-serif}
+main{width:min(100% - 36px,970px);margin:36px auto 56px}
+header{border-top:3px solid;padding-top:12px}small,.tag{font:bold 12px/1.3 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase}
+h1,h2{font:normal clamp(32px,5vw,49px)/1.09 Georgia,serif;margin:19px 0 13px;letter-spacing:-.7px}
+h2{font-size:31px;margin-top:10px}p{max-width:76ch;margin:12px 0 18px}
+section{display:grid;grid-template-columns:1fr 1.25fr;border:1px solid #b7c5bd;background:white;margin:25px 0}
+.controls,.visual{padding:clamp(18px,3vw,31px)}.visual{background:#e6eeea;display:flex;flex-direction:column;justify-content:center}
+label,.key{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:600;font-size:15px}
+output,b{font-variant-numeric:tabular-nums}input{width:100%;accent-color:#006c61;margin:9px 0 19px;height:23px}
+button{font:inherit;font-size:14px;border:1px solid #a8b7b3;padding:6px 11px;cursor:pointer;border-radius:5px;color:inherit;background:#fff}
+button:hover,button[aria-pressed=true]{color:white;background:#215155}
+.group{display:flex;flex-wrap:wrap;gap:6px;margin:-12px 0 25px}
+.bar{height:20px;background:#d2ddd7;border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.bar span{height:100%;display:block;background:#007769}.other span{background:#b64b20}
+.small{font-size:14px;color:#435b5b;line-height:1.55}.visual p{margin-bottom:0}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.notes article{border-top:1px solid #829793;padding-top:12px}
+.notes p{font-size:16px;margin-top:6px}details{margin-top:10px;font-size:15px}summary{cursor:pointer}
+@media(max-width:720px){section,.notes{grid-template-columns:1fr}.notes{gap:8px}main{margin-top:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>Omega Cosmology &nbsp; / &nbsp; Study 19</small>
+<h1>Which call should the workshop serve?</h1>
+<p>Before a call arrives, the workshop must choose which call type gets one fresh bit. Each bit splits a history into two equally likely continuations. Whenever A occurs, a separate device also makes fresh bits, whichever setting the workshop chose. The two devices share no resources or results.</p></header>
+<section>
+<div class="controls">
+<label for="a">Rényi order q <output id="alpha"></output></label>
+<input id="a" type="range" min="1" max="6" value="2" step=".01">
+<div class="group"><button data-a="1">Shannon</button><button data-a="1.1">1.1</button><button data-a="2">Order 2</button><button data-a="4">Order 4</button></div>
+<label for="p">Chance of A <output id="probability"></output></label>
+<input id="p" type="range" min="50" max="99" value="99" step="1">
+<label for="m">Extra bits on A <output id="bits"></output></label>
+<input id="m" type="range" min="0" max="100" value="14" step="1">
+<button id="reset">Restore the 99% example</button>
+</div>
+<div class="visual" aria-live="polite">
+<span class="tag">Gain in whole-history bits</span>
+<h2 id="verdict"></h2>
+<div class="key"><span id="labelA"></span><b id="vA"></b></div>
+<div class="bar"><span id="barA"></span></div>
+<div class="key"><span id="labelB"></span><b id="vB"></b></div>
+<div class="bar other"><span id="barB"></span></div>
+<p class="small" id="leaves"></p>
+<p class="small" id="switch"></p>
+<p class="small" id="tie"></p>
+<p class="small" id="base"></p>
+</div></section>
+<div class="notes">
+<article><small>What changes?</small><p>Splitting A into more histories lowers the probability of each. Higher orders give less weight to the same work when its probability is spread across many histories. At order one the gains stay equal to the call probabilities.</p></article>
+<article><small>Chapter 10 &nbsp; / &nbsp; A different use</small><p id="clock"></p><p class="small">This interpretation concerns service on distinct physical routes. The isolated records in the workshop need never create a route.</p></article>
+</div>
+<details><summary>Calculation and assumptions</summary>
+<p>For q above one, let x = p<sup>q</sup> 2<sup>−m(q−1)</sup> and y = (1−p)<sup>q</sup>. The gain on A is −log₂[1 − (1−2<sup>1−q</sup>)x/(x+y)] / (q−1). Exchange x and y for B. The gain is equal on both sides at odds p/(1−p) = 2<sup>m(1−1/q)</sup>. At q = 1 this gives even odds. Both bars use a scale of zero to one bit. The baseline includes the call and the device. No finer ticket record is retained.</p>
+</details>
+</main>
+<script>
+const el = id => document.getElementById(id);
+function compare(alpha, p, m) {
+  const t=alpha-1;
+  if(t===0) return {A:p,B:1-p,cut:Infinity};
+  const cut=alpha/t*Math.log2(p/(1-p));
+  const ratio=2**(t*(m-cut));
+  const gain=u=>-Math.log1p(Math.expm1(-Math.LN2*t)*u)/(Math.LN2*t);
+  return {A:gain(1/(1+ratio)),B:gain(ratio/(1+ratio)),cut};
+}
+function render() {
+  const a=+el('a').value, pc=+el('p').value, m=+el('m').value;
+  const {A,B,cut}=compare(a,pc/100,m);
+  const put=(id,v)=>el(id).textContent=v;
+  put('alpha',a.toFixed(2));put('probability',pc+'%');put('bits',m);
+  put('verdict',Math.abs(A-B)<1e-12?'Both settings tie':A>B?'Serve A':'Serve B');
+  for (const [key,x,f] of [['A',A,pc],['B',B,100-pc]]) {
+    put('label'+key,'Call '+key+' · '+f+'%');
+    put('v'+key,x>0&&x<.0001?'<0.0001':x.toFixed(4));
+    el('bar'+key).style.width=100*x+'%';
+  }
+  const count=m<51?(2**m).toLocaleString('en-US'):'2^'+m;
+  const fmt=x=>x<.0001||x>=1e6?x.toExponential(3):String(+x.toPrecision(5));
+  put('leaves','Before the workshop adds its bit, A has '+count+(m?' histories':' history')+
+      ' at '+fmt(pc/2**m)+'% each. B has one at '+(100-pc)+'%.');
+  put('switch',a===1?'Extra bits on A cannot change this verdict at order one.':
+      'B wins above '+cut.toFixed(3)+' background bits. The first whole number is '+(Math.floor(cut+1e-9)+1)+'.');
+  put('tie','With '+m+' background bits, the two settings give the same gain at A to B odds of '+fmt(2**(m*(1-1/a)))+' to 1.');
+  put('base','At order one the workshop gains '+(pc/100).toFixed(2)+' bits by serving A and '+((100-pc)/100).toFixed(2)+' by serving B.');
+  put('clock',a===1?'Shannon gives the least mean time when growing pressure is the only clock.':
+     'This order ranks routes by guaranteed mean service time if an independent deadline has a half-life of '+(a/(a-1)).toFixed(2)+' load doublings.');
+  document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.a===a)));
+}
+document.querySelectorAll('input').forEach(e=>e.oninput=render);
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{el('a').value=b.dataset.a;render()});
+el('reset').onclick=()=>{el('a').value=2;el('p').value=99;el('m').value=14;render()};
+render();
+</script>
+</body>
+</html>

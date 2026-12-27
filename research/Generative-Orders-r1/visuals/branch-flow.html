@@ -1,0 +1,114 @@
+<div id="omega-branch-flow" class="tabular-nums">
+  <style>
+    #omega-branch-flow{display:grid;gap:12px;--oa:var(--viz-series-1);--ob:var(--viz-series-2)}
+    #omega-branch-flow .o-head{padding-inline-end:82px;min-height:40px}
+    #omega-branch-flow .o-head span{font-size:1.25em;font-weight:500}
+    #omega-branch-flow svg{width:100%;display:block;font-family:inherit;font-size:13px}
+    #omega-branch-flow .o-keys{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}
+    #omega-branch-flow .o-key{display:inline-flex;gap:6px;align-items:center}
+    #omega-branch-flow .o-key i{height:9px;width:9px;background:var(--oa);border-radius:50%}
+    #omega-branch-flow .o-key:last-child i{background:var(--ob);border-radius:1px}
+    #omega-branch-flow .o-bar{display:flex;height:14px;overflow:hidden;border-radius:3px;margin-top:7px}
+    #omega-branch-flow .o-bar div{background:var(--oa)}
+    #omega-branch-flow .o-bar div+div{background:var(--ob);flex:1}
+  </style>
+  <div class="o-head">
+    <h3>Same flow, different branching</h3>
+    <div aria-live="polite"><span id="of-effective"></span> effective futures</div>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Branches downstream of A · <output id="of-total" for="of-branches">3</output>
+      <input class="form-range" type="range" min="1" max="6" step="1" value="3" id="of-branches">
+    </label>
+    <label class="form-label">Entropy order
+      <select class="form-select" id="of-order">
+        <option value="1">1 · Shannon</option>
+        <option value="2" selected>2 · Pairs</option>
+        <option value="3">3 · Triples</option>
+      </select>
+    </label>
+  </div>
+  <svg id="of-tree" role="img" aria-label="Flow divided among individual futures"></svg>
+  <div aria-live="polite">
+    <div id="of-title"></div>
+    <div class="o-bar" aria-hidden="true"><div id="of-share"></div><div></div></div>
+    <div class="o-keys">
+      <span class="o-key"><i></i><span id="of-key-a"></span></span>
+      <span class="o-key"><i></i><span id="of-key-b"></span></span>
+    </div>
+  </div>
+  <script>
+  (()=>{
+    const root=document.getElementById('omega-branch-flow');
+    const el=id=>root.querySelector('#of-'+id);
+    const svg=el('tree'),branches=el('branches'),order=el('order');
+    const pct=v=>Number((100*v).toFixed(1))+'%';
+    function draw(){
+      const n=Number(branches.value),q=Number(order.value),a=.6/n,b=.4;
+      const aq=n*a**q,bq=b**q,z=aq+bq,share=aq/z;
+      const d=q===1?Math.exp(-.6*Math.log(a)-b*Math.log(b)):z**(1/(1-q));
+      el('total').textContent=String(n);
+      el('effective').textContent=d.toFixed(2);
+      el('title').textContent=['','Share of probability','Share of pairs ending on the same tip','Share of triples ending on the same tip'][q];
+      el('share').style.width=share*100+'%';
+      el('key-a').textContent='A combined · '+pct(share);
+      el('key-b').textContent='B · '+pct(1-share);
+      const width=Math.max(282,Math.round(root.getBoundingClientRect().width));
+      const src=49,tip=width*.52-6,x=width-(width<420?48:76);
+      const scale=width<420?99:120,gap=11;
+      const heightA=Math.max(.6*scale*1.32+6,.6*scale+(n-1)*gap,96);
+      const yA=30+heightA/2,yB=yA+heightA/2+51,height=Math.ceil(yB+40);
+      const tint=(col,f)=>'color-mix(in srgb,'+col+' '+f+'%,var(--background))';
+      const text=(cx,cy,label,align='middle')=>'<text fill="var(--foreground)" x="'+cx+'" y="'+cy+'" text-anchor="'+align+'" dominant-baseline="middle">'+label+'</text>';
+      let content=text(0,12,'Flow','start')+text(tip+16,12,'Tips')+text(x,12,['','Length','Area','Volume'][q]);
+      const obj=(cy,len,col)=>{
+        if(q===1)return '<rect x="'+(x-3)+'" y="'+(cy-len/2)+'" width="6" height="'+len+'" fill="'+col+'"/>';
+        const side=q===3?.23*len:0;
+        const X=x-(len+side)/2,Y=cy-(len-side)/2;
+        let s='<rect x="'+X+'" y="'+Y+'" width="'+len+'" height="'+len+'" fill="'+col+'"/>';
+        if(q===3){
+          s+='<path fill="'+tint(col,55)+'" d="M'+X+' '+Y+' h'+len+' l'+side+' '+(-side)+' h'+(-len)+'Z"/>';
+          s+='<path fill="'+tint(col,77)+'" d="M'+(X+len)+' '+Y+' v'+len+' l'+side+' '+(-side)+' v'+(-len)+'Z"/>';
+        }
+        return s;
+      };
+      function band(y0,y1,h,col,val){
+        const start=src+.27*(tip-src),end=tip-.23*(tip-src);
+        const mid=(start+end)/2;
+        const top=y0-h/2,last=y1-h/2;
+        content+='<path fill="'+tint(col,72)+'" d="M'+src+' '+top+' H'+start+' C'+mid+' '+top+' '+mid+' '+last+' '+end+' '+last+' H'+tip+' v'+h+' H'+end+' C'+mid+' '+(last+h)+' '+mid+' '+(top+h)+' '+start+' '+(top+h)+' H'+src+'Z"/>';
+        content+='<rect fill="'+col+'" x="'+(tip-5)+'" y="'+last+'" width="5" height="'+h+'"/>';
+        content+=text(tip+7,y1,pct(val),'start')+obj(y1,h,col);
+      }
+      for(let i=0;i<n;i++){
+        const j=i-(n-1)/2;
+        band(yA+j*a*scale,yA+j*(a*scale+gap),a*scale,'var(--oa)',a);
+      }
+      band(yB,yB,b*scale,'var(--ob)',b);
+      content+=text(0,yA,'A 60%','start')+text(0,yB,'B 40%','start');
+      svg.setAttribute('viewBox','0 0 '+width+' '+height);
+      svg.setAttribute('height',height);
+      svg.setAttribute('aria-label','A has '+n+' tips at '+pct(a)+' each. B has one at 40%. Order '+q+' represents each tip by '+['','length','area','volume'][q]+'.');
+      svg.innerHTML=content;
+    }
+    function restore(state){
+      const s=state?.modelContent;
+      branches.value=Number.isInteger(s?.branches)&&s.branches>=1&&s.branches<=6?s.branches:3;
+      order.value=[1,2,3].includes(s?.order)?s.order:2;
+      draw();
+    }
+    function save(){
+      draw();
+      window.openai?.setWidgetState?.({modelContent:{branches:+branches.value,order:+order.value},privateContent:null})?.catch(()=>{});
+    }
+    branches.addEventListener('input',save);
+    order.addEventListener('change',save);
+    restore(window.openai?.widgetState);
+    window.addEventListener('openai:set_globals',ev=>{
+      const g=ev.detail?.globals;
+      if(g&&'widgetState' in g) restore(g.widgetState);
+    });
+    new ResizeObserver(draw).observe(root);
+  })();
+  </script>
+</div>

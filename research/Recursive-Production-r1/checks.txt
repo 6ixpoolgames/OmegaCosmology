@@ -1,0 +1,21 @@
+1. Complete search of deterministic workshop schedules.
+initial, kits, shifts, salvage (4, 5, 4, 0)    founder only (25, (4, 1, 0, 0))    recursive (25, (4, 1, 0, 0))
+initial, kits, shifts, salvage (1, 3, 5, 1)    founder only (11, (1, 1, 1, 0, 0))    recursive (12, (1, 2, 0, 0, 0))
+
+2. Eight stations, ten rounds, four contacts per round.
+gain per working station 0.662709933383, cost per conversion 1.105059916007
+baseline 153.610304663191, all founder-only policies <= 173.708702453224
+q = 1.00    joint 173.998511720437    minus ceiling +0.289809267213
+q = 0.98    joint 174.168416934391    minus ceiling +0.459714481167
+q = 0.95    joint 173.948107599809    minus ceiling +0.239405146585
+q = 0.90    joint 173.184754293580    minus ceiling -0.523948159644
+
+3. Recursive policy versus a generous ceiling with lineage depth capped at d.
+d=2 n=7 stations=128 rounds=14   actual 399.0731935   bound 310.8109588   margin +88.2622348
+d=3 n=10 stations=1024 rounds=20   actual 4930.1199254   bound 4105.4880373   margin +824.6318881
+d=4 n=14 stations=16384 rounds=28   actual 113485.7161410   bound 81140.2161136   margin +32345.5000274
+d=5 n=17 stations=131072 rounds=34   actual 1100572.7974141   bound 1110778.0599922   margin -10205.2625781
+   Bound inconclusive at this size.
+d=5 n=18 stations=262144 rounds=36   actual 2324109.1244378   bound 1584867.4921357   margin +739241.6323020
+
+All checks passed.

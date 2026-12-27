@@ -1,0 +1,44 @@
+verify.py
+Both local outputs are fair. All joint labels have positive weight.
+Four-column orthogonality and Born weights verified for each source setting.
+Exhaustive finite checks passed. 232872 terminal records over 60 comparisons with the formula.
+No shocks, independent repair results, work disagreement probability 1/4
+ n     P(C up)      P(D up)       E(extra work D)     H(C)-H(D)
+ 1   0.500000000   0.750000000      0.0000000000     0.0000000000
+ 2   0.750000000   0.937500000      0.2500000000     0.0471804689
+ 3   0.875000000   0.984375000      0.4375000000     0.0825658205
+ 4   0.937500000   0.996093750      0.5468750000     0.1032072757
+ 8   0.996093750   0.999984741      0.6588745117     0.1243440336
+16   0.999984741   1.000000000      0.6666361494     0.1258088244
+64   1.000000000   1.000000000      0.6666666667     0.1258145837
+Limiting C lead in bits 0.12581458369391138
+All eight deterministic repair rules. A set lists the sufficient readiness patterns.
+Repair rule   success     mean attempts    extra bits above permanent work at infinity
+defer              0        infinite               inf
+01               1/4               4      0.7548875022
+10               1/4               4      0.7548875022
+11               1/4               4      0.7548875022
+01 10            1/2               2      0.3774437511
+01 11            1/2               2      0.3774437511
+10 11            1/2               2      0.3774437511
+01 10 11         3/4             4/3      0.2516291674
+Shock 1/3. Repair/work e: 1/2 1/4 work fractions C,D: 1/2 3/5 C rate lead: 0.018872187554
+Shock 1/3. Repair/work e: 1/2 1/2 work fractions C,D: 1/2 3/5 C rate lead: 0.0
+Shock 1/3. Repair/work e: 1/4 1/2 work fractions C,D: 1/2 5/9 C rate lead: -0.010484548641
+All tests passed.
+
+pulse.py
+Arrival and departure checks: 22620 extensions to depth four.
+C mean work fraction at logical tick 201: 0.5 limiting breadth/round: 3.490601562951
+D mean work fraction at logical tick 201: 0.6 limiting breadth/round: 3.471729375397
+Physical tick, prefixes (each), C bits, D bits, C minus D, D minus C work
+1 12 3.584962501 3.584962501 0.0 0.0
+289 34 4.182456251 4.166729428 0.015726823 0.083333333
+529 144 7.10701771 7.075564064 0.031453646 0.166666667
+6865 1728 10.608103821 10.550438804 0.057665018 0.305555556
+82921 20736 14.102200234 14.022692406 0.079507827 0.421296296
+120000 20736 14.102200234 14.022692406 0.079507827 0.421296296
+240000 20736 14.102200234 14.022692406 0.079507827 0.421296296
+Asymptotic C lead per log2(physical tick): 0.005264263587217541
+Asymptotic D extra work per log2(physical tick): 0.027894294565112988
+All tests passed.
